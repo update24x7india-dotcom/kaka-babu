@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>কাকাবাবু - Multi Language Working App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Verdana,sans-serif}
+:root{--p:#6c4cf6;--p2:#8b5cf6;--bg:#f4f6fb;--card:#fff;--txt:#1f2937;--muted:#6b7280;--ok:#10b981}
+body{background:var(--bg);max-width:480px;margin:0 auto;min-height:100vh;color:var(--txt);padding-bottom:82px}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}.hidden{display:none!important}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:100;box-shadow:0 4px 14px rgba(0,0,0,.13)}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.header-left{display:flex;align-items:center;gap:12px}.logo{font-size:23px;font-weight:900}.sublogo{font-size:11px;opacity:.9;font-weight:600}.menu-btn{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.header-icons{display:flex;gap:14px;font-size:22px}.icon-wrapper{position:relative}.badge{position:absolute;top:-7px;right:-7px;background:#ff4757;color:white;border-radius:50%;min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.search-bar{background:rgba(255,255,255,.22);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:8px}.search-bar input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:14px}.search-bar input::placeholder{color:rgba(255,255,255,.78)}
+.banner{background:linear-gradient(135deg,#f093fb,#f5576c);margin:14px;border-radius:18px;padding:22px;color:white;box-shadow:0 6px 18px rgba(245,87,108,.25)}.banner h2{font-size:22px;margin-bottom:8px}.banner p{font-size:14px}.banner-btn{background:#fff;color:#764ba2;padding:10px 18px;border-radius:22px;display:inline-block;margin-top:14px;font-weight:900}
+.section-title{padding:18px 15px 10px;font-size:18px;font-weight:900;display:flex;justify-content:space-between}.small-link{font-size:12px;color:var(--p);font-weight:900}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 15px 14px}.service-card{background:var(--card);border-radius:15px;padding:15px 8px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.07);cursor:pointer;border:1px solid #eef0f6}.service-card:active{transform:scale(.96)}.service-icon{font-size:34px;margin-bottom:8px}.service-name{font-size:12px;font-weight:800;line-height:1.3}
+.quick-actions,.panel{background:#fff;margin:14px;border-radius:16px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.quick-action-item{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;cursor:pointer}.quick-action-item:last-child{border-bottom:0}.quick-action-icon{width:45px;height:45px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-right:13px}.quick-action-info{flex:1}.quick-action-title{font-weight:900}.quick-action-desc{font-size:12px;color:#777}.quick-action-arrow{color:#bbb;font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}.stat{background:#fff;border-radius:15px;padding:14px 8px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}.stat b{font-size:20px}.stat span{display:block;font-size:11px;color:#777}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:9px 0;box-shadow:0 -2px 12px rgba(0,0,0,.1);z-index:100}.nav-item{text-align:center;flex:1;padding:5px;cursor:pointer}.nav-icon{font-size:23px;color:#999}.nav-label{font-size:11px;color:#999}.nav-item.active .nav-icon,.nav-item.active .nav-label{color:var(--p);font-weight:900}
+.page{display:none}.page.active{display:block}.list-empty{text-align:center;color:#777;padding:30px 10px}.order-card{background:#fff;margin:12px 14px;border-radius:15px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);border-left:5px solid var(--p)}.order-card h3{font-size:15px;margin-bottom:6px}.order-card p{font-size:12px;color:#666;margin:3px 0}.status{display:inline-block;padding:4px 9px;border-radius:99px;background:#eef2ff;color:#4f46e5;font-size:11px;font-weight:900;margin-top:6px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;justify-content:center;align-items:flex-end}.modal.active{display:flex}.modal-content{background:#fff;width:100%;max-width:480px;max-height:86vh;border-radius:22px 22px 0 0;padding:22px;overflow-y:auto;animation:slideUp .25s}@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-title{font-size:20px;font-weight:900}.close-modal{font-size:30px;color:#999;background:transparent}
+.service-list{list-style:none}.service-list-item{padding:14px 6px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:13px;cursor:pointer}.service-list-icon{font-size:29px}.service-list-info{flex:1}.service-list-info h3{font-size:16px;margin-bottom:3px}.service-list-info p{font-size:12px;color:#777}.price{font-weight:900;color:var(--ok);font-size:13px}
+.form-group{margin-bottom:12px}.form-group label{display:block;font-size:13px;font-weight:900;margin-bottom:6px}.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid #e5e7eb;background:#f9fafb;border-radius:12px;padding:12px;outline:0}.form-group textarea{min-height:80px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary-btn,.ghost-btn{width:100%;padding:13px;border-radius:13px;font-weight:900;margin-top:8px}.primary-btn{background:linear-gradient(135deg,var(--p),var(--p2));color:white}.ghost-btn{background:#eef2ff;color:#4f46e5}.mini-btn{padding:7px 10px;border-radius:9px;background:#eef2ff;color:#4f46e5;font-size:12px;font-weight:900;margin-top:8px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(90px);background:#222;color:white;padding:12px 22px;border-radius:24px;font-size:14px;opacity:0;transition:.25s;z-index:2000;max-width:92%;text-align:center}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.bg-blue{background:#e3f2fd}.bg-green{background:#e8f5e9}.bg-orange{background:#fff3e0}.bg-purple{background:#f3e5f5}.bg-pink{background:#fce4ec}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.28s;z-index:1500}.drawer-overlay.active{opacity:1;pointer-events:auto}
+.side-drawer{position:fixed;top:0;left:0;width:84%;max-width:360px;height:100vh;background:#fff;z-index:1600;transform:translateX(-105%);transition:.3s;box-shadow:10px 0 30px rgba(0,0,0,.22);overflow-y:auto;border-radius:0 22px 22px 0}.side-drawer.active{transform:translateX(0)}
+.drawer-head{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:22px 18px 18px;border-radius:0 22px 18px 18px;position:relative}.drawer-close{position:absolute;top:12px;right:15px;background:rgba(255,255,255,.18);color:white;width:34px;height:34px;border-radius:50%;font-size:24px}.drawer-avatar{width:64px;height:64px;border-radius:50%;background:#fff;color:#764ba2;display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:10px}.drawer-name{font-size:18px;font-weight:900}.drawer-phone{font-size:12px;opacity:.86;margin-top:3px}.drawer-menu{padding:10px 12px 20px}.drawer-section{padding:12px 10px 4px;color:#888;font-size:12px;font-weight:900;text-transform:uppercase}.drawer-item{display:flex;align-items:center;gap:12px;padding:13px 10px;border-bottom:1px solid #f1f1f1;cursor:pointer;border-radius:12px;font-weight:900}.drawer-item:hover{background:#f6f3ff}.drawer-item span:first-child{font-size:22px;width:28px;text-align:center}.drawer-item small{display:block;font-weight:500;color:#777;font-size:11px;margin-top:2px}.lang-select{margin-left:auto;border:1px solid #ddd;border-radius:8px;padding:6px;background:#fff;color:#333;max-width:145px}
+body.dark{--bg:#111827;--card:#1f2937;--txt:#f9fafb;background:#111827;color:#f9fafb}body.dark .panel,body.dark .quick-actions,body.dark .service-card,body.dark .stat,body.dark .bottom-nav,body.dark .order-card,body.dark .modal-content,body.dark .side-drawer{background:#1f2937;color:#f9fafb;border-color:#374151}body.dark .quick-action-desc,body.dark .service-list-info p,body.dark .order-card p,body.dark .drawer-item small{color:#cbd5e1}body.dark input,body.dark textarea,body.dark select{background:#111827!important;color:white!important;border-color:#374151!important}body.dark .drawer-item{border-bottom-color:#374151}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <div class="header-left"><div class="menu-btn" onclick="openDrawer()">☰</div><div><div class="logo" data-i="brand">👨‍🦱 কাকাবাবু</div><div class="sublogo" data-i="tagline">Rent • Education • Vendor • Home Service</div></div></div>
+    <div class="header-icons"><div class="icon-wrapper" onclick="goPage('orders')">🔔<span class="badge" id="notifCount">0</span></div><div onclick="goPage('profile')">👤</div></div>
+  </div>
+  <div class="search-bar"><span>🔍</span><input id="searchInput" type="text" oninput="searchServices(this.value)"/></div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-head"><button class="drawer-close" onclick="closeDrawer()">×</button><div class="drawer-avatar">👨‍🦱</div><div class="drawer-name" id="drawerName">কাকাবাবু User</div><div class="drawer-phone" id="drawerPhone">Profile save করলে এখানে দেখাবে</div></div>
+  <div class="drawer-menu">
+    <div class="drawer-section" data-i="mainMenu">Main Menu</div>
+    <div class="drawer-item"><span>🌐</span><div><span data-i="language">Language</span><small data-i="languageHelp">Select app language</small></div>
+      <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+        <option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="en">English</option><option value="ur">اردو</option><option value="as">অসমীয়া</option><option value="ne">नेपाली</option><option value="or">ଓଡ଼ିଆ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option>
+      </select></div>
+    <div class="drawer-item" onclick="drawerPage('home')"><span>🏠</span><div><b data-i="home">Home</b><small data-i="homeHelp">Main page</small></div></div>
+    <div class="drawer-item" onclick="drawerPage('profile')"><span>👤</span><div><b data-i="profile">My Profile</b><small data-i="profileHelp">Name, mobile, address</small></div></div>
+    <div class="drawer-item" onclick="drawerPage('orders')"><span>📦</span><div><b data-i="orders">My Orders</b><small data-i="ordersHelp">Your bookings</small></div></div>
+    <div class="drawer-item" onclick="drawerPage('wallet')"><span>👛</span><div><b data-i="wallet">Wallet</b><small data-i="walletHelp">Payment / balance</small></div></div>
+    <div class="drawer-section" data-i="services">Services</div>
+    <div class="drawer-item" onclick="drawerOpenModal('education')"><span>🎓</span><div><b data-i="edu">Education Services</b><small data-i="eduHelp">Tuition, Exam, IT Course</small></div></div>
+    <div class="drawer-item" onclick="drawerOpenModal('home')"><span>🏠</span><div><b data-i="homeServ">Home Services</b><small data-i="homeServHelp">Cleaning, Plumbing, Electrician</small></div></div>
+    <div class="drawer-item" onclick="drawerOpenModal('rental')"><span>🚗</span><div><b data-i="rentalServ">Rental Services</b><small data-i="rentalHelp">Car, Bike, Camera rent</small></div></div>
+    <div class="drawer-item" onclick="drawerOpenPartner()"><span>🤝</span><div><b data-i="vendorJoin">Vendor / Partner Join</b><small data-i="vendorHelp">Add your service</small></div></div>
+    <div class="drawer-section" data-i="support">Support</div>
+    <div class="drawer-item" onclick="contactUs()"><span>📞</span><div><b data-i="contact">Contact Us</b><small data-i="contactHelp">Call / WhatsApp demo</small></div></div>
+    <div class="drawer-item" onclick="helpSupport()"><span>❓</span><div><b data-i="help">Help & Support</b><small data-i="helpText">How to use app</small></div></div>
+    <div class="drawer-item" onclick="logout()"><span>🚪</span><div><b data-i="logout">Logout</b><small>Demo logout</small></div></div>
+    <div class="drawer-item" onclick="toggleDarkMode()"><span>🌙</span><div><b data-i="darkMode">Dark Mode</b><small data-i="themeText">Light / Dark theme</small></div></div>
+  </div>
+</aside>
+
+<main id="homePage" class="page active">
+  <div class="banner"><h2 data-i="bannerTitle">🎉 প্রথম অর্ডারে ২০% ছাড়!</h2><p data-i="bannerText">ঘরের কাজ, রেন্টাল, টিউশন, রিচার্জ—সব এক জায়গায়</p><button class="banner-btn" onclick="openModal('all')" data-i="orderNow">এখনই অর্ডার করুন</button></div>
+  <div class="stats"><div class="stat"><b id="totalOrders">0</b><span data-i="orderCount">অর্ডার</span></div><div class="stat"><b>60+</b><span data-i="serviceCount">সেবা</span></div><div class="stat"><b>24/7</b><span data-i="support24">সাপোর্ট</span></div></div>
+  <div class="section-title"><span data-i="ourServices">আমাদের সেবাসমূহ</span><span class="small-link" onclick="openModal('all')" data-i="seeAll">সব দেখুন</span></div>
+  <div class="services-grid" id="servicesGrid"></div>
+  <div class="section-title" id="quickTitle" style="display:none" data-i="quickActions">দ্রুত অ্যাকশন</div>
+  <div class="quick-actions" id="quickActions" style="display:none"></div>
+</main>
+
+<main id="searchPage" class="page"><div class="section-title" data-i="searchResult">সার্চ রেজাল্ট</div><div class="services-grid" id="searchGrid"></div><div id="searchEmpty" class="list-empty hidden" data-i="noService">কোনো সার্ভিস পাওয়া যায়নি</div></main>
+<main id="ordersPage" class="page"><div class="section-title"><span data-i="myOrders">আমার অর্ডার</span><span class="small-link" onclick="clearOrders()" data-i="clear">Clear</span></div><div id="ordersList"></div></main>
+<main id="walletPage" class="page"><div class="section-title" data-i="wallet">ওয়ালেট</div><div class="panel"><h3 data-i="walletTitle">👛 Kakababu Wallet</h3><p style="color:#666;margin:8px 0"><span data-i="demoBalance">Demo balance:</span> <b>₹0</b></p><button class="primary-btn" onclick="showToast(tr('backendNeed'))" data-i="addMoney">Add Money</button><button class="ghost-btn" onclick="showToast(tr('paymentInfo'))" data-i="paymentSetup">Payment Setup Info</button></div></main>
+<main id="profilePage" class="page"><div class="section-title" data-i="profile">প্রোফাইল</div><div class="panel"><div class="form-group"><label data-i="name">নাম</label><input id="profileName"></div><div class="form-group"><label data-i="mobile">মোবাইল</label><input id="profilePhone"></div><div class="form-group"><label data-i="address">ঠিকানা</label><textarea id="profileAddress"></textarea></div><button class="primary-btn" onclick="saveProfile()" data-i="saveProfile">প্রোফাইল সেভ করুন</button><button class="ghost-btn" onclick="openPartnerForm()" data-i="vendorJoin">Vendor / Partner Join</button></div></main>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="goPage('home',this)"><div class="nav-icon">🏠</div><div class="nav-label" data-i="home">হোম</div></div>
+  <div class="nav-item" onclick="goPage('search',this)"><div class="nav-icon">🔍</div><div class="nav-label" data-i="search">সার্চ</div></div>
+  <div class="nav-item" onclick="goPage('orders',this)"><div class="nav-icon">📦</div><div class="nav-label" data-i="ordersShort">অর্ডার</div></div>
+  <div class="nav-item" onclick="goPage('wallet',this)"><div class="nav-icon">👛</div><div class="nav-label" data-i="wallet">ওয়ালেট</div></div>
+  <div class="nav-item" onclick="goPage('profile',this)"><div class="nav-icon">👤</div><div class="nav-label" data-i="profile">প্রোফাইল</div></div>
+</div>
+
+<div class="modal" id="serviceModal"><div class="modal-content"><div class="modal-header"><div class="modal-title" id="modalTitle"></div><button class="close-modal" onclick="closeModal()">×</button></div><ul class="service-list" id="serviceList"></ul></div></div>
+<div class="modal" id="orderModal"><div class="modal-content"><div class="modal-header"><div class="modal-title" id="orderTitle"></div><button class="close-modal" onclick="closeOrderModal()">×</button></div><form onsubmit="submitOrder(event)"><input type="hidden" id="orderService"><div class="form-group"><label data-i="nameReq">নাম *</label><input id="customerName" required></div><div class="form-group"><label data-i="mobileReq">মোবাইল নম্বর *</label><input id="customerPhone" required pattern="[0-9]{10,14}"></div><div class="form-group">
+  <label data-i="pincodeReq">Pincode *</label>
+  <input id="customerPincode" required pattern="[0-9]{6}" maxlength="6" oninput="autoFetchPincode()" placeholder="Enter 6 digit pincode">
+</div>
+<div class="row">
+  <div class="form-group"><label data-i="state">State</label><input id="customerState" readonly></div>
+  <div class="form-group"><label data-i="district">District</label><input id="customerDistrict" readonly></div>
+</div>
+<div class="form-group">
+  <label data-i="postOffice">Post Office</label>
+  <select id="customerPostOffice"></select>
+</div>
+<div class="form-group">
+  <label data-i="addressReq">House / Village / Street *</label>
+  <textarea id="customerAddress" required></textarea>
+</div>
+<div class="form-group">
+  <label data-i="landmark">Landmark</label>
+  <input id="customerLandmark">
+</div>
+<div class="row"><div class="form-group"><label data-i="date">তারিখ</label><input id="orderDate" type="date"></div><div class="form-group"><label data-i="time">সময়</label><input id="orderTime" type="time"></div></div><div class="form-group"><label data-i="note">নোট</label><textarea id="orderNote"></textarea></div><button class="primary-btn" type="submit" data-i="confirmOrder">অর্ডার কনফার্ম করুন</button></form></div></div>
+<div class="modal" id="partnerModal"><div class="modal-content"><div class="modal-header"><div class="modal-title" data-i="partnerForm">🤝 Vendor / Partner Form</div><button class="close-modal" onclick="closePartnerForm()">×</button></div><form onsubmit="submitPartner(event)"><div class="form-group"><label data-i="nameReq">নাম *</label><input id="partnerName" required></div><div class="form-group"><label data-i="mobileReq">মোবাইল *</label><input id="partnerPhone" required></div><div class="form-group"><label data-i="yourService">আপনার সার্ভিস *</label><select id="partnerService" required></select></div><div class="form-group"><label data-i="area">এলাকা</label><input id="partnerArea"></div><button class="primary-btn" data-i="joinSubmit">Join Request Submit</button></form></div></div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" data-i="loginTitle">🔐 Login Required</div>
+      <button class="close-modal" onclick="closeLoginModal()">×</button>
+    </div>
+    <form onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label data-i="loginMobile">Mobile Number *</label>
+        <input id="loginPhone" required pattern="[0-9]{10,14}" placeholder="Enter mobile number">
+      </div>
+      <div class="form-group">
+        <label data-i="loginOtp">OTP *</label>
+        <input id="loginOtp" required value="1234" placeholder="Demo OTP: 1234">
+      </div>
+      <button class="primary-btn" type="submit" data-i="loginBtn">Login / Continue</button>
+      <button class="ghost-btn" type="button" onclick="showToast(tr('demoOtp'))" data-i="sendOtpBtn">Send OTP</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N={
+bn:{brand:'👨‍🦱 কাকাবাবু',tagline:'Rent • Education • Vendor • Home Service',mainMenu:'Main Menu',language:'Language',languageHelp:'অ্যাপের ভাষা নির্বাচন করুন',home:'হোম',homeHelp:'মেইন পেজ',profile:'প্রোফাইল',profileHelp:'নাম, মোবাইল, ঠিকানা',orders:'My Orders',ordersShort:'অর্ডার',ordersHelp:'আপনার বুকিং অর্ডার',wallet:'ওয়ালেট',walletHelp:'Payment / balance',services:'Services',edu:'শিক্ষা সেবা',eduHelp:'Tuition, Exam, IT Course',homeServ:'হোম সার্ভিস',homeServHelp:'Cleaning, Plumbing, Electrician',rentalServ:'রেন্টাল সার্ভিস',rentalHelp:'Car, Bike, Camera rent',vendorJoin:'Vendor / Partner Join',vendorHelp:'আপনার service add করুন',support:'Support',contact:'Contact Us',contactHelp:'Call / WhatsApp demo',help:'Help & Support',helpText:'অ্যাপ ব্যবহারের সহায়তা',darkMode:'Dark Mode',themeText:'Light / Dark theme',bannerTitle:'🎉 প্রথম অর্ডারে ২০% ছাড়!',bannerText:'ঘরের কাজ, রেন্টাল, টিউশন, রিচার্জ—সব এক জায়গায়',orderNow:'এখনই অর্ডার করুন',orderCount:'অর্ডার',serviceCount:'সেবা',support24:'সাপোর্ট',ourServices:'আমাদের সেবাসমূহ',seeAll:'সব দেখুন',quickActions:'দ্রুত অ্যাকশন',searchResult:'সার্চ রেজাল্ট',noService:'কোনো সার্ভিস পাওয়া যায়নি',myOrders:'আমার অর্ডার',clear:'Clear',walletTitle:'👛 Kakababu Wallet',demoBalance:'Demo balance:',addMoney:'Add Money',paymentSetup:'Payment Setup Info',name:'নাম',mobile:'মোবাইল',address:'ঠিকানা',saveProfile:'প্রোফাইল সেভ করুন',search:'সার্চ',nameReq:'নাম *',mobileReq:'মোবাইল নম্বর *',addressReq:'বাড়ি / গ্রাম / রাস্তা *',pincodeReq:'Pincode *',state:'State',district:'District',postOffice:'Post Office',landmark:'Landmark',fetchingPin:'Pincode খোঁজা হচ্ছে...',pinFound:'Pincode details পাওয়া গেছে ✅',pinNotFound:'Pincode পাওয়া যায়নি',pinError:'Internet না থাকলে pincode fetch হবে না',date:'তারিখ',time:'সময়',note:'নোট',confirmOrder:'অর্ডার কনফার্ম করুন',partnerForm:'🤝 Vendor / Partner Form',yourService:'আপনার সার্ভিস *',area:'এলাকা',joinSubmit:'Join Request Submit',allServices:'সব সেবা',orderPrefix:'অর্ডার: ',emptyOrders:'এখনো কোনো অর্ডার নেই',pending:'Pending',copyDetails:'Copy Details',backendNeed:'Payment gateway backend লাগবে',paymentInfo:'UPI/PhonePe/Razorpay backend পরে add করা যাবে',profileSaved:'প্রোফাইল সেভ হয়েছে ✅',orderSaved:'অর্ডার জমা হয়েছে ✅',partnerSaved:'Partner request submit হয়েছে ✅',langToast:'ভাষা বাংলা করা হয়েছে',searchPh:'সেবা খুঁজুন...',drawerUser:'কাকাবাবু User',drawerPhone:'Profile save করলে এখানে দেখাবে',loginTitle:'🔐 লগইন করতে হবে',loginMobile:'মোবাইল নম্বর *',loginOtp:'OTP *',loginBtn:'Login / Continue',sendOtpBtn:'OTP পাঠান',loginNeeded:'এই কাজ করার জন্য আগে login করুন',loginSuccess:'Login successful ✅',logout:'Logout',demoOtp:'Demo OTP: 1234'},
+hi:{brand:'👨‍🦱 काकाबाबू',tagline:'किराया • शिक्षा • वेंडर • होम सर्विस',mainMenu:'मुख्य मेनू',language:'भाषा',languageHelp:'ऐप की भाषा चुनें',home:'होम',homeHelp:'मुख्य पेज',profile:'प्रोफाइल',profileHelp:'नाम, मोबाइल, पता',orders:'मेरे ऑर्डर',ordersShort:'ऑर्डर',ordersHelp:'आपकी बुकिंग',wallet:'वॉलेट',walletHelp:'पेमेंट / बैलेंस',services:'सेवाएँ',edu:'शिक्षा सेवा',eduHelp:'ट्यूशन, परीक्षा, IT कोर्स',homeServ:'होम सर्विस',homeServHelp:'सफाई, प्लंबिंग, इलेक्ट्रिशियन',rentalServ:'रेंटल सर्विस',rentalHelp:'कार, बाइक, कैमरा किराया',vendorJoin:'वेंडर / पार्टनर जुड़ें',vendorHelp:'अपनी सेवा जोड़ें',support:'सहायता',contact:'संपर्क करें',contactHelp:'कॉल / WhatsApp डेमो',help:'मदद और सपोर्ट',helpText:'ऐप इस्तेमाल करने की सहायता',darkMode:'डार्क मोड',themeText:'लाइट / डार्क थीम',bannerTitle:'🎉 पहले ऑर्डर पर 20% छूट!',bannerText:'घर का काम, रेंटल, ट्यूशन, रिचार्ज—सब एक जगह',orderNow:'अभी ऑर्डर करें',orderCount:'ऑर्डर',serviceCount:'सेवाएँ',support24:'सपोर्ट',ourServices:'हमारी सेवाएँ',seeAll:'सब देखें',quickActions:'त्वरित कार्य',searchResult:'सर्च रिजल्ट',noService:'कोई सेवा नहीं मिली',myOrders:'मेरे ऑर्डर',clear:'साफ करें',walletTitle:'👛 काकाबाबू वॉलेट',demoBalance:'डेमो बैलेंस:',addMoney:'पैसे जोड़ें',paymentSetup:'पेमेंट सेटअप जानकारी',name:'नाम',mobile:'मोबाइल',address:'पता',saveProfile:'प्रोफाइल सेव करें',search:'सर्च',nameReq:'नाम *',mobileReq:'मोबाइल नंबर *',addressReq:'घर / गांव / सड़क *',pincodeReq:'Pincode *',state:'State',district:'District',postOffice:'Post Office',landmark:'Landmark',fetchingPin:'Pincode खोजा जा रहा है...',pinFound:'Pincode details मिल गया ✅',pinNotFound:'Pincode नहीं मिला',pinError:'Internet न हो तो pincode fetch नहीं होगा',date:'तारीख',time:'समय',note:'नोट',confirmOrder:'ऑर्डर कन्फर्म करें',partnerForm:'🤝 वेंडर / पार्टनर फॉर्म',yourService:'आपकी सेवा *',area:'क्षेत्र',joinSubmit:'जॉइन रिक्वेस्ट सबमिट करें',allServices:'सभी सेवाएँ',orderPrefix:'ऑर्डर: ',emptyOrders:'अभी कोई ऑर्डर नहीं है',pending:'पेंडिंग',copyDetails:'डिटेल कॉपी करें',backendNeed:'पेमेंट गेटवे के लिए backend चाहिए',paymentInfo:'UPI/PhonePe/Razorpay backend बाद में add होगा',profileSaved:'प्रोफाइल सेव हो गया ✅',orderSaved:'ऑर्डर जमा हो गया ✅',partnerSaved:'पार्टनर रिक्वेस्ट सबमिट हो गया ✅',langToast:'भाषा हिन्दी कर दी गई',searchPh:'सेवा खोजें...',drawerUser:'काकाबाबू User',drawerPhone:'Profile save करने पर यहाँ दिखेगा',loginTitle:'🔐 लॉगिन जरूरी है',loginMobile:'मोबाइल नंबर *',loginOtp:'OTP *',loginBtn:'Login / Continue',sendOtpBtn:'OTP भेजें',loginNeeded:'यह काम करने के लिए पहले login करें',loginSuccess:'Login successful ✅',logout:'Logout',demoOtp:'Demo OTP: 1234'},
+en:{brand:'👨‍🦱 Kakababu',tagline:'Rent • Education • Vendor • Home Service',mainMenu:'Main Menu',language:'Language',languageHelp:'Select app language',home:'Home',homeHelp:'Main page',profile:'My Profile',profileHelp:'Name, mobile, address',orders:'My Orders',ordersShort:'Orders',ordersHelp:'Your bookings',wallet:'Wallet',walletHelp:'Payment / balance',services:'Services',edu:'Education Services',eduHelp:'Tuition, Exam, IT Course',homeServ:'Home Services',homeServHelp:'Cleaning, Plumbing, Electrician',rentalServ:'Rental Services',rentalHelp:'Car, Bike, Camera rent',vendorJoin:'Vendor / Partner Join',vendorHelp:'Add your service',support:'Support',contact:'Contact Us',contactHelp:'Call / WhatsApp demo',help:'Help & Support',helpText:'How to use app',darkMode:'Dark Mode',themeText:'Light / Dark theme',bannerTitle:'🎉 20% Off on First Order!',bannerText:'Home service, rental, tuition, recharge — all in one place',orderNow:'Order Now',orderCount:'Orders',serviceCount:'Services',support24:'Support',ourServices:'Our Services',seeAll:'See All',quickActions:'Quick Actions',searchResult:'Search Result',noService:'No service found',myOrders:'My Orders',clear:'Clear',walletTitle:'👛 Kakababu Wallet',demoBalance:'Demo balance:',addMoney:'Add Money',paymentSetup:'Payment Setup Info',name:'Name',mobile:'Mobile',address:'Address',saveProfile:'Save Profile',search:'Search',nameReq:'Name *',mobileReq:'Mobile Number *',addressReq:'House / Village / Street *',pincodeReq:'Pincode *',state:'State',district:'District',postOffice:'Post Office',landmark:'Landmark',fetchingPin:'Fetching pincode...',pinFound:'Pincode details found ✅',pinNotFound:'Pincode not found',pinError:'Pincode fetch needs internet',date:'Date',time:'Time',note:'Note',confirmOrder:'Confirm Order',partnerForm:'🤝 Vendor / Partner Form',yourService:'Your Service *',area:'Area',joinSubmit:'Submit Join Request',allServices:'All Services',orderPrefix:'Order: ',emptyOrders:'No orders yet',pending:'Pending',copyDetails:'Copy Details',backendNeed:'Payment gateway backend needed',paymentInfo:'UPI/PhonePe/Razorpay backend can be added later',profileSaved:'Profile saved ✅',orderSaved:'Order submitted ✅',partnerSaved:'Partner request submitted ✅',langToast:'Language changed to English',searchPh:'Search services...',drawerUser:'Kakababu User',drawerPhone:'Save profile to show here',loginTitle:'🔐 Login Required',loginMobile:'Mobile Number *',loginOtp:'OTP *',loginBtn:'Login / Continue',sendOtpBtn:'Send OTP',loginNeeded:'Please login before doing this action',loginSuccess:'Login successful ✅',logout:'Logout',demoOtp:'Demo OTP: 1234'}
+};
+['ur','as','ne','or','ta','te','ml','kn','mr','gu','pa'].forEach(l=>I18N[l]=I18N.en);
+const SERVICES={
+bn:{education:{title:'🎓 শিক্ষা সেবা',items:[['📖','অনলাইন টিউশনি','যেকোনো বিষয়ে অভিজ্ঞ টিউটর','₹199 থেকে'],['🎯','স্কিল ডেভেলপমেন্ট','Programming, Design, Marketing','₹499 থেকে'],['📝','এক্সাম প্রিপারেশন','Bank, SSC, JSSC, Admission','₹299 থেকে'],['🌐','ভাষা শেখা','English, Bengali, Hindi','₹149 থেকে'],['💻','IT কোর্স','Web Development, App Development','₹999 থেকে']]},home:{title:'🏠 হোম সার্ভিস',items:[['🧹','হাউজ ক্লিনিং','পূর্ণাঙ্গ বাড়ি পরিষ্কার','₹399 থেকে'],['🔧','প্লাম্বিং','পাইপ, ট্যাপ মেরামত','₹199 থেকে'],['⚡','ইলেকট্রিশিয়ান','ফ্যান, লাইট, wiring','₹199 থেকে'],['🎨','পেইন্টিং','বাড়ি রঙ করা','Quote'],['🪑','ফার্নিচার রিপেয়ার','কাঠের কাজ মেরামত','₹299 থেকে']]},rental:{title:'🚗 রেন্টাল সার্ভিস',items:[['🚗','গাড়ি ভাড়া','Self drive / with driver','₹1200 থেকে'],['🏍️','বাইক ভাড়া','ঘন্টা/দিন ভিত্তিক','₹300 থেকে'],['🏠','বাড়ি ভাড়া','Temporary stay','Quote'],['📷','ক্যামেরা ভাড়া','DSLR, Drone, Action Cam','₹500 থেকে']]},partner:{title:'🤝 পার্টনার সার্ভিস',items:[['🚚','ডেলিভারি পার্টনার','আমাদের সাথে যুক্ত হন','Apply'],['🏪','ভেন্ডর রেজিস্ট্রেশন','আপনার সেবা যোগ করুন','Apply'],['👨‍🏫','টিউটর পার্টনার','শিক্ষক হিসেবে যোগ দিন','Apply']]},recharge:{title:'💳 রিচার্জ ও বিল পেমেন্ট',items:[['📱','মোবাইল রিচার্জ','All operators','Online'],['💻','ইন্টারনেট বিল','Broadband payment','Online'],['⚡','বিদ্যুৎ বিল','Electricity bill','Online']]},ott:{title:'📺 OTT সাবস্ক্রিপশন',items:[['🎬','Netflix','Premium, Standard, Basic','Plan'],['🎥','Amazon Prime','Movies & Series','Plan'],['📡','Hotstar','Sports & Entertainment','Plan']]}},
+hi:{education:{title:'🎓 शिक्षा सेवा',items:[['📖','ऑनलाइन ट्यूशन','हर विषय के अनुभवी ट्यूटर','₹199 से'],['🎯','स्किल डेवलपमेंट','Programming, Design, Marketing','₹499 से'],['📝','एग्जाम तैयारी','Bank, SSC, JSSC, Admission','₹299 से'],['🌐','भाषा सीखना','English, Bengali, Hindi','₹149 से'],['💻','IT कोर्स','Web Development, App Development','₹999 से']]},home:{title:'🏠 होम सर्विस',items:[['🧹','हाउस क्लीनिंग','पूरा घर साफ-सफाई','₹399 से'],['🔧','प्लंबिंग','पाइप, टैप रिपेयर','₹199 से'],['⚡','इलेक्ट्रिशियन','फैन, लाइट, wiring','₹199 से'],['🎨','पेंटिंग','घर रंग करना','Quote'],['🪑','फर्नीचर रिपेयर','लकड़ी का काम रिपेयर','₹299 से']]},rental:{title:'🚗 रेंटल सर्विस',items:[['🚗','कार किराया','Self drive / with driver','₹1200 से'],['🏍️','बाइक किराया','घंटा/दिन के हिसाब से','₹300 से'],['🏠','घर किराया','Temporary stay','Quote'],['📷','कैमरा किराया','DSLR, Drone, Action Cam','₹500 से']]},partner:{title:'🤝 पार्टनर सर्विस',items:[['🚚','डिलीवरी पार्टनर','हमारे साथ जुड़ें','Apply'],['🏪','वेंडर रजिस्ट्रेशन','अपनी सेवा जोड़ें','Apply'],['👨‍🏫','ट्यूटर पार्टनर','शिक्षक के रूप में जुड़ें','Apply']]},recharge:{title:'💳 रिचार्ज और बिल पेमेंट',items:[['📱','मोबाइल रिचार्ज','All operators','Online'],['💻','इंटरनेट बिल','Broadband payment','Online'],['⚡','बिजली बिल','Electricity bill','Online']]},ott:{title:'📺 OTT सब्सक्रिप्शन',items:[['🎬','Netflix','Premium, Standard, Basic','Plan'],['🎥','Amazon Prime','Movies & Series','Plan'],['📡','Hotstar','Sports & Entertainment','Plan']]}},
+en:{education:{title:'🎓 Education Services',items:[['📖','Online Tuition','Experienced tutors for any subject','From ₹199'],['🎯','Skill Development','Programming, Design, Marketing','From ₹499'],['📝','Exam Preparation','Bank, SSC, JSSC, Admission','From ₹299'],['🌐','Learn Language','English, Bengali, Hindi','From ₹149'],['💻','IT Course','Web Development, App Development','From ₹999']]},home:{title:'🏠 Home Service',items:[['🧹','House Cleaning','Complete home cleaning','From ₹399'],['🔧','Plumbing','Pipe and tap repair','From ₹199'],['⚡','Electrician','Fan, light, wiring','From ₹199'],['🎨','Painting','Home wall painting','Quote'],['🪑','Furniture Repair','Wood work repair','From ₹299']]},rental:{title:'🚗 Rental Service',items:[['🚗','Car Rent','Self drive / with driver','From ₹1200'],['🏍️','Bike Rent','Hourly/daily basis','From ₹300'],['🏠','Home Rent','Temporary stay','Quote'],['📷','Camera Rent','DSLR, Drone, Action Cam','From ₹500']]},partner:{title:'🤝 Partner Service',items:[['🚚','Delivery Partner','Join with us','Apply'],['🏪','Vendor Registration','Add your service','Apply'],['👨‍🏫','Tutor Partner','Join as teacher','Apply']]},recharge:{title:'💳 Recharge & Bill Payment',items:[['📱','Mobile Recharge','All operators','Online'],['💻','Internet Bill','Broadband payment','Online'],['⚡','Electricity Bill','Electricity bill','Online']]},ott:{title:'📺 OTT Subscription',items:[['🎬','Netflix','Premium, Standard, Basic','Plan'],['🎥','Amazon Prime','Movies & Series','Plan'],['📡','Hotstar','Sports & Entertainment','Plan']]}}
+};
+['ur','as','ne','or','ta','te','ml','kn','mr','gu','pa'].forEach(l=>SERVICES[l]=SERVICES.en);
+let lang=localStorage.getItem('kaka_lang')||'bn';let selectedService=null;const $=id=>document.getElementById(id);const tr=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+function isLoggedIn(){return localStorage.getItem('kaka_logged_in')==='1'}
+function requireLogin(nextAction){
+  if(isLoggedIn()) return true;
+  localStorage.setItem('kaka_after_login', nextAction || '');
+  $('loginModal').classList.add('active');
+  showToast(tr('loginNeeded'));
+  return false;
+}
+function closeLoginModal(){$('loginModal').classList.remove('active')}
+function doLogin(e){
+  e.preventDefault();
+  const phone=$('loginPhone').value;
+  localStorage.setItem('kaka_logged_in','1');
+  localStorage.setItem('kaka_login_phone',phone);
+  closeLoginModal();
+  showToast(tr('loginSuccess'));
+  const act=localStorage.getItem('kaka_after_login')||'';
+  localStorage.removeItem('kaka_after_login');
+  if(act==='partner') openPartnerForm();
+  if(act==='wallet') goPage('wallet');
+}
+function logout(){
+  localStorage.removeItem('kaka_logged_in');
+  localStorage.removeItem('kaka_login_phone');
+  closeDrawer();
+  showToast('Logout done');
+}
+const cats=()=>SERVICES[lang]||SERVICES.en;const allServices=()=>Object.entries(cats()).flatMap(([cat,data])=>data.items.map(i=>({cat,icon:i[0],name:i[1],desc:i[2],price:i[3]})));
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$('searchInput').placeholder=tr('searchPh');$('profileName').placeholder=tr('name');$('profilePhone').placeholder=tr('mobile');$('profileAddress').placeholder=tr('address');$('customerName').placeholder=tr('name');$('customerPhone').placeholder=tr('mobile');$('customerAddress').placeholder=tr('addressReq'); if($('customerPincode')) $('customerPincode').placeholder=tr('pincodeReq'); if($('customerLandmark')) $('customerLandmark').placeholder=tr('landmark');$('orderNote').placeholder=tr('note');$('partnerName').placeholder=tr('name');$('partnerPhone').placeholder=tr('mobile');$('partnerArea').placeholder=tr('area'); if($('loginPhone')) $('loginPhone').placeholder=tr('loginMobile'); if($('loginOtp')) $('loginOtp').placeholder='1234'; $('langSelect').value=lang;renderServices();renderQuick();renderOrders();renderPartnerOptions();updateDrawerProfile()}
+function changeLanguage(l){lang=l;localStorage.setItem('kaka_lang',l);applyLang();showToast(tr('langToast'))}
+function init(){applyLang();loadProfile();$('orderDate').min=new Date().toISOString().split('T')[0]}
+function renderPartnerOptions(){$('partnerService').innerHTML='<option value="">Select</option>'+allServices().map(s=>`<option>${s.name}</option>`).join('')}
+function renderServices(){const c=cats();$('servicesGrid').innerHTML=Object.keys(c).map(k=>`<div class="service-card" onclick="openModal('${k}')"><div class="service-icon">${c[k].title.split(' ')[0]}</div><div class="service-name">${c[k].title.replace(c[k].title.split(' ')[0],'')}</div></div>`).join('')+`<div class="service-card" onclick="openModal('all')"><div class="service-icon">➕</div><div class="service-name">${tr('seeAll')}</div></div>`}
+function renderQuick(){const q=[['recharge','📱','Mobile Recharge','All operators'],['ott','🎬','OTT Subscription','Netflix, Prime, Hotstar'],['home','🧹','House Cleaning','Cleaning service'],['education','📚','Online Tuition','Tutor'],['rental','🚗','Car/Bike Rent','Hourly/daily']];$('quickActions').innerHTML=q.map((x,n)=>`<div class="quick-action-item" onclick="openModal('${x[0]}')"><div class="quick-action-icon ${['bg-blue','bg-purple','bg-green','bg-orange','bg-pink'][n]}">${x[1]}</div><div class="quick-action-info"><div class="quick-action-title">${x[2]}</div><div class="quick-action-desc">${x[3]}</div></div><div class="quick-action-arrow">›</div></div>`).join('')}
+function openModal(type){const modal=$('serviceModal'),title=$('modalTitle'),list=$('serviceList');let data;if(type==='all'){title.textContent=tr('allServices');data=allServices()}else{title.textContent=cats()[type].title;data=cats()[type].items.map(i=>({cat:type,icon:i[0],name:i[1],desc:i[2],price:i[3]}))}list.innerHTML=data.map(item=>`<li class="service-list-item" onclick="handleService('${item.cat}','${item.name.replace(/'/g,"\\'")}')"><div class="service-list-icon">${item.icon}</div><div class="service-list-info"><h3>${item.name}</h3><p>${item.desc}</p></div><div class="price">${item.price}</div></li>`).join('');modal.classList.add('active')}
+function handleService(cat,name){if(cat==='partner'){closeModal();if(requireLogin('partner'))openPartnerForm();return}if(!requireLogin('order'))return;selectedService=allServices().find(s=>s.name===name)||{name};openOrderModal(selectedService)}
+function closeModal(){$('serviceModal').classList.remove('active')}function openOrderModal(service){closeModal();$('orderTitle').textContent=tr('orderPrefix')+service.name;$('orderService').value=service.name;const p=getProfile();$('customerName').value=p.name||'';$('customerPhone').value=p.phone||'';$('customerAddress').value=p.address||''; if($('customerPincode')){$('customerPincode').value='';$('customerState').value='';$('customerDistrict').value='';$('customerPostOffice').innerHTML='';$('customerLandmark').value='';} $('orderModal').classList.add('active')}function closeOrderModal(){$('orderModal').classList.remove('active')}
+
+let pinTimer=null;
+function autoFetchPincode(){
+  clearTimeout(pinTimer);
+  const pin=$('customerPincode')?.value.trim();
+  if(!pin || pin.length<6) return;
+  pinTimer=setTimeout(()=>fetchPincodeDetails(pin),350);
+}
+async function fetchPincodeDetails(pin){
+  if(!/^[0-9]{6}$/.test(pin)) return;
+  showToast(tr('fetchingPin'));
+  try{
+    const res=await fetch('https://api.postalpincode.in/pincode/'+pin);
+    const data=await res.json();
+    if(!data || data[0].Status!=='Success' || !data[0].PostOffice || !data[0].PostOffice.length){
+      $('customerState').value=''; $('customerDistrict').value=''; $('customerPostOffice').innerHTML='';
+      showToast(tr('pinNotFound')); return;
+    }
+    const offices=data[0].PostOffice;
+    $('customerState').value=offices[0].State || '';
+    $('customerDistrict').value=offices[0].District || '';
+    $('customerPostOffice').innerHTML=offices.map(o=>`<option value="${o.Name}">${o.Name}</option>`).join('');
+    showToast(tr('pinFound'));
+  }catch(err){
+    showToast(tr('pinError'));
+  }
+}
+
+function submitOrder(e){e.preventDefault();const fullAddress=[$('customerAddress').value,$('customerLandmark')?.value,$('customerPostOffice')?.value,$('customerDistrict')?.value,$('customerState')?.value,$('customerPincode')?.value].filter(Boolean).join(', ');const order={id:'KK'+Date.now(),service:$('orderService').value,name:$('customerName').value,phone:$('customerPhone').value,pincode:$('customerPincode')?.value||'',state:$('customerState')?.value||'',district:$('customerDistrict')?.value||'',postOffice:$('customerPostOffice')?.value||'',landmark:$('customerLandmark')?.value||'',address:fullAddress,date:$('orderDate').value,time:$('orderTime').value,note:$('orderNote').value,status:tr('pending'),created:new Date().toLocaleString()};const orders=getOrders();orders.unshift(order);localStorage.setItem('kaka_orders',JSON.stringify(orders));closeOrderModal();e.target.reset();if($('customerPostOffice'))$('customerPostOffice').innerHTML='';renderOrders();showToast(tr('orderSaved'))}
+function getOrders(){return JSON.parse(localStorage.getItem('kaka_orders')||'[]')}function renderOrders(){const orders=getOrders();$('totalOrders').textContent=orders.length;$('notifCount').textContent=orders.length;$('ordersList').innerHTML=orders.length?orders.map(o=>`<div class="order-card"><h3>${o.service}</h3><p><b>Order ID:</b> ${o.id}</p><p><b>${tr('name')}:</b> ${o.name} | <b>${tr('mobile')}:</b> ${o.phone}</p><p><b>${tr('address')}:</b> ${o.address}</p><p><b>${tr('date')}:</b> ${o.date||'-'} ${o.time||''}</p>${o.note?`<p><b>${tr('note')}:</b> ${o.note}</p>`:''}<span class="status">${o.status||tr('pending')}</span><button class="mini-btn" onclick="copyOrder('${o.id}')">${tr('copyDetails')}</button></div>`).join(''):`<div class="list-empty">${tr('emptyOrders')}</div>`}
+function copyOrder(id){showToast(tr('copyDetails'))}function clearOrders(){localStorage.removeItem('kaka_orders');renderOrders()}
+function searchServices(q){goPage('search');q=(q||'').toLowerCase();const result=allServices().filter(s=>(s.name+s.desc+s.cat).toLowerCase().includes(q));$('searchGrid').innerHTML=result.map(s=>`<div class="service-card" onclick="handleService('${s.cat}','${s.name.replace(/'/g,"\\'")}')"><div class="service-icon">${s.icon}</div><div class="service-name">${s.name}</div></div>`).join('');$('searchEmpty').classList.toggle('hidden',result.length!==0)}
+function goPage(page,el){if(page==='wallet'&&!requireLogin('wallet'))return;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(page+'Page').classList.add('active');document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));if(el)el.classList.add('active')}
+function getProfile(){return JSON.parse(localStorage.getItem('kaka_profile')||'{}')}function loadProfile(){const p=getProfile();$('profileName').value=p.name||'';$('profilePhone').value=p.phone||'';$('profileAddress').value=p.address||'';updateDrawerProfile()}function saveProfile(){localStorage.setItem('kaka_profile',JSON.stringify({name:$('profileName').value,phone:$('profilePhone').value,address:$('profileAddress').value}));updateDrawerProfile();showToast(tr('profileSaved'))}
+function openPartnerForm(){if(!requireLogin('partner'))return;$('partnerModal').classList.add('active')}function closePartnerForm(){$('partnerModal').classList.remove('active')}function submitPartner(e){e.preventDefault();closePartnerForm();e.target.reset();showToast(tr('partnerSaved'))}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function openDrawer(){updateDrawerProfile();$('drawerOverlay').classList.add('active');$('sideDrawer').classList.add('active')}function closeDrawer(){$('drawerOverlay').classList.remove('active');$('sideDrawer').classList.remove('active')}function updateDrawerProfile(){const p=getProfile();$('drawerName').textContent=p.name||tr('drawerUser');$('drawerPhone').textContent=p.phone||tr('drawerPhone')}
+function drawerPage(page){closeDrawer();goPage(page)}function drawerOpenModal(type){closeDrawer();openModal(type)}function drawerOpenPartner(){closeDrawer();if(requireLogin('partner'))openPartnerForm()}function contactUs(){closeDrawer();showToast(tr('contact'))}function helpSupport(){closeDrawer();showToast(tr('helpText'))}function toggleDarkMode(){document.body.classList.toggle('dark')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active')}));init();
+</script>
+</body>
+</html>
